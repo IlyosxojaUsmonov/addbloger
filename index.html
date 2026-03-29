@@ -1,0 +1,4101 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogHub — Blogerlar Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+         :root {
+            --red: #D42B2B;
+            --red-dark: #B52020;
+            --red-light: #F44336;
+            --yellow: #F5A623;
+            --yellow-light: #FFD166;
+            --yellow-pale: #FFF8EC;
+            --white: #FFFFFF;
+            --bg: #F7F7F7;
+            --bg2: #EFEFEF;
+            --border: #E0E0E0;
+            --text: #1A1A1A;
+            --text2: #444;
+            --muted: #888;
+            --card: #FFFFFF;
+            --green: #2E7D32;
+            --green-light: #E8F5E9;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button {
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+        }
+        
+        img {
+            max-width: 100%;
+        }
+        /* ── PAGE SYSTEM ── */
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        /* ══════════════════════════════
+   TOP HEADER
+══════════════════════════════ */
+        
+        #topbar {
+            background: var(--red);
+            color: #fff;
+            font-size: 12px;
+            padding: 6px 0;
+            border-bottom: 2px solid var(--red-dark);
+        }
+        
+        .topbar-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .topbar-left span {
+            opacity: .85;
+        }
+        
+        .topbar-left b {
+            color: var(--yellow-light);
+        }
+        
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .topbar-right a {
+            color: #fff;
+            opacity: .85;
+            transition: opacity .15s;
+        }
+        
+        .topbar-right a:hover {
+            opacity: 1;
+        }
+        /* ── MAIN HEADER ── */
+        
+        #header {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: var(--red);
+            letter-spacing: -1px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        
+        .logo span {
+            color: var(--yellow);
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 480px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 44px 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 13.5px;
+            background: #f9f9f9;
+            color: var(--text);
+            transition: border-color .2s;
+            outline: none;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--red);
+            background: #fff;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 42px;
+            background: var(--red);
+            border: none;
+            border-radius: 0 8px 8px 0;
+            color: #fff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+        }
+        
+        .header-nav a,
+        .header-nav button {
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text2);
+            background: none;
+            border: none;
+            transition: background .15s, color .15s;
+            white-space: nowrap;
+        }
+        
+        .header-nav a:hover,
+        .header-nav button:hover {
+            background: #f5f5f5;
+            color: var(--red);
+        }
+        
+        .header-nav .btn-post {
+            background: var(--red);
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        
+        .header-nav .btn-post:hover {
+            background: var(--red-dark);
+            color: #fff;
+        }
+        /* ── CATEGORY NAV ── */
+        
+        #catnav {
+            background: #fff;
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+        }
+        
+        #catnav::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .catnav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+        }
+        
+        .catnav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text2);
+            border: none;
+            background: none;
+            border-bottom: 3px solid transparent;
+            transition: color .15s, border-color .15s;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .catnav-item:hover {
+            color: var(--red);
+        }
+        
+        .catnav-item.active {
+            color: var(--red);
+            border-bottom-color: var(--red);
+        }
+        
+        .catnav-item .ico {
+            font-size: 16px;
+        }
+        
+        .catnav-item .cnt {
+            background: var(--bg2);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 20px;
+        }
+        /* ══════════════════════════════
+   LAYOUT
+══════════════════════════════ */
+        
+        .layout {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .layout-full {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+        /* ══════════════════════════════
+   SIDEBAR
+══════════════════════════════ */
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .sidebar-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .sidebar-title {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 12px 16px;
+            background: var(--red);
+            color: #fff;
+            letter-spacing: .3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .sidebar-body {
+            padding: 12px;
+        }
+        
+        .filter-group {
+            margin-bottom: 14px;
+        }
+        
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .filter-label {
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .filter-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 0;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .filter-check input {
+            accent-color: var(--red);
+        }
+        
+        .filter-check span {
+            flex: 1;
+        }
+        
+        .filter-check .num {
+            color: var(--muted);
+            font-size: 12px;
+        }
+        
+        .range-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .range-inp {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: 'Rubik', sans-serif;
+            outline: none;
+        }
+        
+        .range-inp:focus {
+            border-color: var(--red);
+        }
+        
+        .btn-filter-apply {
+            width: 100%;
+            padding: 10px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 6px;
+            transition: background .15s;
+        }
+        
+        .btn-filter-apply:hover {
+            background: var(--red-dark);
+        }
+        
+        .sidebar-cat-list {
+            list-style: none;
+        }
+        
+        .sidebar-cat-list li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--bg2);
+            transition: background .1s, color .1s;
+        }
+        
+        .sidebar-cat-list li a:hover {
+            background: var(--yellow-pale);
+            color: var(--red);
+        }
+        
+        .sidebar-cat-list li a .ico {
+            margin-right: 8px;
+        }
+        
+        .sidebar-cat-list li a .n {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        
+        .top-blogger-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--bg2);
+            cursor: pointer;
+        }
+        
+        .top-blogger-item:last-child {
+            border: none;
+        }
+        
+        .top-blogger-item:hover .tb-name {
+            color: var(--red);
+        }
+        
+        .tb-rank {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+        
+        .tb-rank.gold {
+            background: #FFD700;
+            color: #7a5c00;
+        }
+        
+        .tb-rank.silver {
+            background: #C0C0C0;
+            color: #444;
+        }
+        
+        .tb-rank.bronze {
+            background: #CD7F32;
+            color: #fff;
+        }
+        
+        .tb-ava {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .tb-name {
+            font-weight: 600;
+            font-size: 13px;
+            transition: color .1s;
+        }
+        
+        .tb-handle {
+            font-size: 11px;
+            color: var(--muted);
+        }
+        
+        .tb-follow {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--red);
+            white-space: nowrap;
+        }
+        /* ══════════════════════════════
+   MAIN CONTENT
+══════════════════════════════ */
+        
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .content-header h2 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--text);
+        }
+        
+        .content-header .sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+        
+        .sort-select {
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 13px;
+            background: #fff;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .sort-select:focus {
+            border-color: var(--red);
+        }
+        /* ── BLOGGER CARDS GRID ── */
+        
+        .bloggers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+        }
+        
+        .blogger-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: box-shadow .2s, transform .15s, border-color .2s;
+            cursor: pointer;
+        }
+        
+        .blogger-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+            border-color: rgba(212, 43, 43, 0.25);
+        }
+        
+        .bc-cover {
+            height: 90px;
+            position: relative;
+            background: linear-gradient(135deg, #D42B2B, #F5A623);
+        }
+        
+        .bc-cover-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.3));
+        }
+        
+        .bc-verified {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--green);
+            border: 1px solid var(--green-light);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .bc-body {
+            padding: 0 14px 14px;
+        }
+        
+        .bc-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            background: var(--bg2);
+            margin-top: -28px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bc-name {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .bc-handle {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+        
+        .bc-tags {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        .bc-tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        
+        .bc-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .bc-stat {
+            background: var(--bg);
+            border-radius: 6px;
+            padding: 6px 8px;
+            text-align: center;
+        }
+        
+        .bc-stat-val {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+        }
+        
+        .bc-stat-lbl {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+        
+        .bc-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--bg2);
+            padding-top: 10px;
+        }
+        
+        .bc-price {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--red);
+        }
+        
+        .bc-price span {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 400;
+        }
+        
+        .btn-bron {
+            padding: 6px 14px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+            transition: background .15s;
+        }
+        
+        .btn-bron:hover {
+            background: var(--red-dark);
+        }
+        /* ── PAGINATION ── */
+        
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 24px;
+        }
+        
+        .pg-btn {
+            min-width: 36px;
+            height: 36px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .15s;
+            padding: 0 12px;
+        }
+        
+        .pg-btn:hover,
+        .pg-btn.active {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red);
+        }
+        
+        .pg-btn.disabled {
+            opacity: .5;
+            pointer-events: none;
+        }
+        /* ══════════════════════════════
+   BLOGGER PROFILE PAGE
+══════════════════════════════ */
+        
+        .profile-hero {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 80px 0 0;
+        }
+        
+        .profile-hero-inner {
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        
+        .profile-cover {
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #D42B2B 0%, #F5A623 60%, #FFD166 100%);
+            margin-bottom: 0;
+            position: relative;
+        }
+        
+        .profile-cover-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .05) 0, rgba(255, 255, 255, .05) 1px, transparent 1px, transparent 50%);
+            background-size: 20px 20px;
+        }
+        
+        .profile-info-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+            padding: 0 0 20px;
+            margin-top: -40px;
+            flex-wrap: wrap;
+        }
+        
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            background: var(--bg2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .profile-meta {
+            flex: 1;
+            padding-bottom: 4px;
+        }
+        
+        .profile-name {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+        }
+        
+        .profile-handle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+        
+        .profile-cats {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        
+        .profile-cat-tag {
+            padding: 4px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-book-big {
+            padding: 11px 28px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: background .15s;
+        }
+        
+        .btn-book-big:hover {
+            background: var(--red-dark);
+        }
+        
+        .btn-msg {
+            padding: 11px 20px;
+            background: #fff;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: border-color .15s, background .15s;
+        }
+        
+        .btn-msg:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+        /* Profile tabs */
+        
+        .profile-tabs {
+            display: flex;
+            gap: 0;
+            border-top: 1px solid var(--border);
+            margin-top: 4px;
+        }
+        
+        .profile-tab {
+            padding: 13px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text2);
+            border: none;
+            background: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            transition: color .15s, border-color .15s;
+        }
+        
+        .profile-tab:hover {
+            color: var(--red);
+        }
+        
+        .profile-tab.active {
+            color: var(--red);
+            border-bottom-color: var(--red);
+        }
+        /* Profile content */
+        
+        .profile-layout {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+        
+        .profile-main-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        
+        .profile-main-box h3 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .profile-main-box h3::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 18px;
+            background: var(--red);
+            border-radius: 2px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        
+        .stat-box {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-box-val {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--red);
+        }
+        
+        .stat-box-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+        
+        .platform-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg2);
+        }
+        
+        .platform-row:last-child {
+            border: none;
+        }
+        
+        .platform-name {
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .platform-val {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--text);
+        }
+        
+        .platform-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--bg2);
+            border-radius: 3px;
+            margin: 0 12px;
+        }
+        
+        .platform-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(to right, var(--red), var(--yellow));
+        }
+        
+        .price-packages {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .pkg-card {
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            padding: 16px;
+            transition: border-color .15s;
+        }
+        
+        .pkg-card:hover {
+            border-color: var(--red);
+        }
+        
+        .pkg-name {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        
+        .pkg-desc {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+        
+        .pkg-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .pkg-price {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--red);
+        }
+        
+        .btn-pkg {
+            padding: 7px 16px;
+            background: var(--yellow);
+            color: #7a4000;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+            transition: background .15s;
+        }
+        
+        .btn-pkg:hover {
+            background: var(--yellow-light);
+        }
+        /* Reviews */
+        
+        .review-item {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--bg2);
+        }
+        
+        .review-item:last-child {
+            border: none;
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .rev-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--yellow-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .rev-name {
+            font-weight: 700;
+            font-size: 13px;
+        }
+        
+        .rev-date {
+            font-size: 11px;
+            color: var(--muted);
+        }
+        
+        .rev-stars {
+            color: var(--yellow);
+            font-size: 12px;
+            margin-left: auto;
+        }
+        
+        .rev-text {
+            font-size: 13px;
+            color: var(--text2);
+            line-height: 1.6;
+        }
+        /* Profile sidebar */
+        
+        .profile-sidebar-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        
+        .psb-title {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .contact-btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all .15s;
+        }
+        
+        .contact-btn-red {
+            background: var(--red);
+            color: #fff;
+        }
+        
+        .contact-btn-red:hover {
+            background: var(--red-dark);
+        }
+        
+        .contact-btn-outline {
+            background: #fff;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+        
+        .contact-btn-outline:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--bg2);
+            font-size: 13px;
+        }
+        
+        .info-row:last-child {
+            border: none;
+        }
+        
+        .info-row-label {
+            color: var(--muted);
+        }
+        
+        .info-row-val {
+            font-weight: 600;
+            color: var(--text);
+        }
+        /* ══════════════════════════════
+   HOME PAGE SPECIFIC
+══════════════════════════════ */
+        
+        .home-banner {
+            background: linear-gradient(135deg, var(--red) 0%, #c42020 50%, #a01818 100%);
+            border-radius: 12px;
+            padding: 32px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .home-banner::before {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .home-banner::after {
+            content: '';
+            position: absolute;
+            right: 60px;
+            bottom: -80px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(245, 166, 35, 0.15);
+        }
+        
+        .banner-text {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner-text h1 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        
+        .banner-text p {
+            color: rgba(255, 255, 255, .8);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .banner-stats {
+            display: flex;
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner-stat {
+            text-align: center;
+        }
+        
+        .banner-stat-val {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: var(--yellow-light);
+        }
+        
+        .banner-stat-lbl {
+            color: rgba(255, 255, 255, .7);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        
+        .section-heading {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        
+        .section-heading::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 18px;
+            background: var(--red);
+            border-radius: 2px;
+        }
+        
+        .section-heading .see-all {
+            margin-left: auto;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--red);
+            cursor: pointer;
+        }
+        /* ── CATEGORY BANNER CARDS ── */
+        
+        .cat-banners {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .cat-banner-card {
+            border-radius: 9px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .15s, box-shadow .15s;
+            position: relative;
+            height: 90px;
+        }
+        
+        .cat-banner-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .cbc-bg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .cbc-ico {
+            font-size: 1.8rem;
+        }
+        
+        .cbc-name {
+            font-weight: 700;
+            font-size: 12px;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+        }
+        
+        .cbc-count {
+            font-size: 10px;
+            color: rgba(255, 255, 255, .8);
+        }
+        /* ── FEATURED ROW ── */
+        
+        .featured-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        /* ══════════════════════════════
+   FORM / MODAL
+══════════════════════════════ */
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, .5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s;
+        }
+        
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .modal {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px;
+            max-width: 480px;
+            width: 90%;
+            transform: translateY(20px);
+            transition: transform .25s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        
+        .modal-close:hover {
+            color: var(--red);
+            border-color: var(--red);
+        }
+        
+        .form-group {
+            margin-bottom: 14px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            background: #fff;
+            outline: none;
+            transition: border-color .15s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--red);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .btn-form-submit {
+            width: 100%;
+            padding: 13px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: background .15s;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .btn-form-submit:hover {
+            background: var(--red-dark);
+        }
+        
+        .success-block {
+            text-align: center;
+            padding: 16px 0;
+        }
+        
+        .success-ico {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+        
+        .success-title {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        
+        .success-sub {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        /* ── TOAST ── */
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 300;
+            background: var(--green);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 13px;
+            transform: translateY(60px);
+            opacity: 0;
+            transition: all .3s;
+            pointer-events: none;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        /* ── BREADCRUMB ── */
+        
+        .breadcrumb {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 10px 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        
+        .breadcrumb a {
+            color: var(--muted);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--red);
+        }
+        
+        .breadcrumb .sep {
+            color: var(--border);
+        }
+        
+        .breadcrumb .current {
+            color: var(--text);
+            font-weight: 600;
+        }
+        /* ── MOBILE ── */
+        
+        @media(max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 0 12px;
+            }
+            .sidebar {
+                display: block;
+                width: 100%;
+            }
+            .content-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .cat-banners {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .featured-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+            .banner-stats {
+                gap: 16px;
+            }
+        }
+        
+        @media(max-width:540px) {
+            .cat-banners {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .bloggers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* ── BURGER BUTTON ── */
+        
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        
+        .burger-btn span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all .25s;
+        }
+        
+        .burger-btn.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        
+        .burger-btn.open span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .burger-btn.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+        /* ── MOBILE NAV DRAWER ── */
+        
+        .mobile-nav {
+            display: flex;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(280px, 85vw);
+            height: 100vh;
+            background: #fff;
+            z-index: 200;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, .15);
+            flex-direction: column;
+            overflow-y: auto;
+            transition: right .3s ease;
+        }
+        
+        .mobile-nav.open {
+            right: 0;
+        }
+        
+        .mobile-nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .mobile-nav-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--muted);
+        }
+        
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 0;
+        }
+        
+        .mobile-nav-links button {
+            display: block;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--bg2);
+            text-align: left;
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+            transition: background .15s, color .15s;
+        }
+        
+        .mobile-nav-links button:hover {
+            background: var(--yellow-pale);
+            color: var(--red);
+        }
+        
+        .mobile-nav-links .mobile-btn-post {
+            margin: 16px;
+            background: var(--red);
+            color: #fff;
+            border-radius: 8px;
+            border-bottom: none;
+        }
+        
+        .mobile-nav-links .mobile-btn-post:hover {
+            background: var(--red-dark);
+            color: #fff;
+        }
+        /* ── OVERLAY ── */
+        
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 150;
+            background: rgba(0, 0, 0, .45);
+        }
+        
+        .nav-overlay.open {
+            display: block;
+        }
+        /* ── MOBILE FILTER TOGGLE ── */
+        
+        .mobile-filter-toggle {
+            display: none;
+            width: 100%;
+            padding: 10px 14px;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text);
+            cursor: pointer;
+            margin-bottom: 14px;
+            text-align: left;
+            font-family: 'Rubik', sans-serif;
+        }
+        
+        .mobile-filter-toggle::after {
+            content: ' ▼';
+            float: right;
+            color: var(--muted);
+            font-size: 11px;
+        }
+        
+        .mobile-filter-toggle.open::after {
+            content: ' ▲';
+        }
+        
+        .sidebar-collapsible {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        /* ══ TABLET (max 1024px) ══ */
+        
+        @media (max-width: 1024px) {
+            .banner-stats {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .featured-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* ══ MOBILE (max 768px) ══ */
+        
+        @media (max-width: 768px) {
+            #topbar {
+                display: none;
+            }
+            .header-inner {
+                height: 56px;
+                gap: 10px;
+                flex-wrap: nowrap;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .search-box {
+                max-width: none;
+                min-width: 0;
+                flex: 1;
+            }
+            .search-box input {
+                font-size: 13px;
+                padding: 8px 40px 8px 12px;
+            }
+            .header-nav {
+                display: none;
+            }
+            .burger-btn {
+                display: flex;
+            }
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 12px;
+                gap: 12px;
+            }
+            .layout-full {
+                padding: 12px;
+            }
+            .sidebar {
+                display: block;
+            }
+            .mobile-filter-toggle {
+                display: block;
+            }
+            .sidebar-collapsible {
+                display: none;
+            }
+            .sidebar-collapsible.open {
+                display: flex;
+            }
+            .home-banner {
+                padding: 20px;
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            .home-banner::before,
+            .home-banner::after {
+                display: none;
+            }
+            .banner-text h1 {
+                font-size: 1.3rem;
+            }
+            .banner-text>div {
+                justify-content: center;
+            }
+            .banner-stats {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                width: 100%;
+            }
+            .banner-stat-val {
+                font-size: 1.3rem;
+            }
+            .cat-banners {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .cat-banner-card {
+                height: 80px;
+            }
+            .featured-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .bloggers-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .how-it-works-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            .profile-cover {
+                height: 130px;
+                border-radius: 8px;
+            }
+            .profile-info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                margin-top: -30px;
+            }
+            .profile-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+            .profile-name {
+                font-size: 1.2rem;
+            }
+            .profile-actions {
+                margin-left: 0;
+                width: 100%;
+            }
+            .profile-actions button {
+                flex: 1;
+                font-size: 13px;
+                padding: 10px;
+            }
+            .profile-layout {
+                grid-template-columns: 1fr;
+                padding: 12px;
+            }
+            .profile-tab {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .content-header h2 {
+                font-size: 1.1rem;
+            }
+            .sort-select {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+            .catnav-item {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 20px !important;
+            }
+            .footer-desc {
+                grid-column: 1 / -1;
+            }
+            .modal {
+                padding: 20px;
+                width: 95%;
+                border-radius: 10px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ══ KICHIK MOBILE (max 400px) ══ */
+        
+        @media (max-width: 400px) {
+            .bloggers-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-row {
+                grid-template-columns: 1fr;
+            }
+            .cat-banners {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header-inner {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV OVERLAY -->
+    <div class="nav-overlay" id="nav-overlay" onclick="closeMobileNav()"></div>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="logo" onclick="closeMobileNav();showPage('home-page')">add<span>Bloger</span></div>
+            <button class="mobile-nav-close" onclick="closeMobileNav()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="mobile-nav-links">
+            <button onclick="closeMobileNav();showPage('home-page')"><i class="fa-solid fa-house"></i> Bosh sahifa</button>
+            <button onclick="closeMobileNav();showPage('bloggers-page')"><i class="fa-solid fa-users"></i> Blogerlar</button>
+            <button onclick="closeMobileNav();showPage('categories-page')"><i class="fa-solid fa-folder-open"></i> Kategoriyalar</button>
+            <button onclick="closeMobileNav();showPage('pricing-page')"><i class="fa-solid fa-credit-card"></i> Narxlar</button>
+            <button onclick="closeMobileNav();openModal('contact-modal')"><i class="fa-solid fa-envelope"></i> Bog'lanish</button>
+            <button class="mobile-btn-post" onclick="closeMobileNav();openModal('post-modal')">+ E'lon berish</button>
+        </div>
+    </div>
+    <!-- ════════════════ TOP BAR ════════════════ -->
+    <div id="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <span><i class="fa-solid fa-location-dot"></i> Toshkent, O'zbekiston</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-fire"></i> <b>500+</b> tasdiqlangan bloger</span>
+            </div>
+            <div class="topbar-right">
+                <a href="#" onclick="showPage('register-page')">Ro'yxatdan o'tish</a>
+                <a href="#" onclick="showPage('register-page')">Kirish</a>
+                <a href="#" onclick="showPage('register-page')" style="background:var(--yellow);color:#7a4000;padding:3px 10px;border-radius:4px;font-weight:700;">Bloger bo'lish</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════ HEADER ════════════════ -->
+    <div id="header">
+        <div class="header-inner">
+            <div class="logo" onclick="showPage('home-page')">add<span>Bloger</span></div>
+            <div class="search-box">
+                <input type="text" placeholder="Bloger ismi, kategoriya yoki platforma..." id="search-input">
+                <button class="search-btn" onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <nav class="header-nav">
+                <button onclick="showPage('home-page')">Bosh sahifa</button>
+                <button onclick="showPage('bloggers-page')">Blogerlar</button>
+                <button onclick="showPage('categories-page')">Kategoriyalar</button>
+                <button onclick="showPage('pricing-page')">Narxlar</button>
+                <button onclick="openModal('contact-modal')">Bog'lanish</button>
+                <button class="btn-post" onclick="openModal('post-modal')">+ E'lon berish</button>
+            </nav>
+        </div>
+        <button class="burger-btn" id="burger-btn" onclick="openMobileNav()" aria-label="Menyu">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+    </div>
+
+    <!-- ════════════════ PAGE: HOME ════════════════ -->
+    <div class="page active" id="home-page">
+        <div id="catnav">
+            <div class="catnav-inner">
+                <button class="catnav-item active" onclick="setCatNav(this,'all')"><span class="ico"><i class="fa-solid fa-house"></i></span>Barchasi<span class="cnt">500</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'tech')"><span class="ico"><i class="fa-solid fa-laptop-code"></i></span>Texnologiya<span class="cnt">87</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'lifestyle')"><span class="ico"><i class="fa-solid fa-magic"></i></span>Lifestyle<span class="cnt">120</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'beauty')"><span class="ico"><i class="fa-solid fa-face-smile"></i></span>Go'zallik<span class="cnt">64</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'food')"><span class="ico"><i class="fa-solid fa-utensils"></i></span>Ovqat<span class="cnt">45</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'sport')"><span class="ico"><i class="fa-solid fa-futbol"></i></span>Sport<span class="cnt">52</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'travel')"><span class="ico"><i class="fa-solid fa-plane"></i></span>Sayohat<span class="cnt">38</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'business')"><span class="ico"><i class="fa-solid fa-briefcase"></i></span>Biznes<span class="cnt">71</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'gaming')"><span class="ico"><i class="fa-solid fa-gamepad"></i></span>Gaming<span class="cnt">33</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'education')"><span class="ico"><i class="fa-solid fa-book"></i></span>Ta'lim<span class="cnt">58</span></button>
+                <button class="catnav-item" onclick="setCatNav(this,'music')"><span class="ico"><i class="fa-solid fa-music"></i></span>Musiqa<span class="cnt">29</span></button>
+            </div>
+        </div>
+        <div class="layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <button class="mobile-filter-toggle" id="filter-toggle" onclick="toggleFilter()">
+    <i class="fa-solid fa-folder-open"></i> Kategoriyalar & Filtr
+  </button>
+                <div class="sidebar-collapsible" id="sidebar-collapsible">
+                    <div class="sidebar-box">
+                        <div class="sidebar-title"><i class="fa-solid fa-folder-open"></i> Kategoriyalar</div>
+                        <ul class="sidebar-cat-list">
+                            <li><a href="#" onclick="goToBloggers('tech')"><span class="ico"><i class="fa-solid fa-laptop-code"></i></span> Texnologiya <span class="n">87</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('lifestyle')"><span class="ico"><i class="fa-solid fa-magic"></i></span> Lifestyle <span class="n">120</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('beauty')"><span class="ico"><i class="fa-solid fa-face-smile"></i></span> Go'zallik <span class="n">64</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('food')"><span class="ico"><i class="fa-solid fa-utensils"></i></span> Ovqat <span class="n">45</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('sport')"><span class="ico"><i class="fa-solid fa-futbol"></i></span> Sport <span class="n">52</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('travel')"><span class="ico"><i class="fa-solid fa-plane"></i></span> Sayohat <span class="n">38</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('business')"><span class="ico"><i class="fa-solid fa-briefcase"></i></span> Biznes <span class="n">71</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('gaming')"><span class="ico"><i class="fa-solid fa-gamepad"></i></span> Gaming <span class="n">33</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('education')"><span class="ico"><i class="fa-solid fa-book"></i></span> Ta'lim <span class="n">58</span></a></li>
+                            <li><a href="#" onclick="goToBloggers('music')"><span class="ico"><i class="fa-solid fa-music"></i></span> Musiqa <span class="n">29</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <div class="sidebar-title"><i class="fa-solid fa-trophy"></i> Top Blogerlar</div>
+                        <div class="sidebar-body">
+                            <div id="top-bloggers-sidebar"></div>
+                        </div>
+                    </div>
+                    <div class="sidebar-box">
+                        <div class="sidebar-title"><i class="fa-solid fa-bullhorn"></i> Reklama ber</div>
+                        <div class="sidebar-body">
+                            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">500+ bloger orasidan biznesingizga mosini toping</p>
+                            <button class="btn-filter-apply" onclick="openModal('post-modal')">Hozir boshlash →</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN -->
+            <main>
+                <!-- Banner -->
+                <div class="home-banner">
+                    <div class="banner-text">
+                        <h1>O'zbekistoning eng yirik<br>Bloger Marketplace'i</h1>
+                        <p>500+ tasdiqlangan bloger bir platformada.<br>Toping, solishtiring va reklama bering.</p>
+                        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+                            <button class="btn-book-big" onclick="showPage('bloggers-page')" style="font-size:13px;padding:9px 20px;">Blogerlarni ko'rish →</button>
+                            <button class="btn-msg" onclick="openModal('post-modal')" style="font-size:13px;padding:9px 20px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff;">Reklama berish</button>
+                        </div>
+                    </div>
+                    <div class="banner-stats">
+                        <div class="banner-stat">
+                            <div class="banner-stat-val">500+</div>
+                            <div class="banner-stat-lbl">Bloger</div>
+                        </div>
+                        <div class="banner-stat">
+                            <div class="banner-stat-val">12M+</div>
+                            <div class="banner-stat-lbl">Auditoriya</div>
+                        </div>
+                        <div class="banner-stat">
+                            <div class="banner-stat-val">3x</div>
+                            <div class="banner-stat-lbl">O'rtacha ROI</div>
+                        </div>
+                        <div class="banner-stat">
+                            <div class="banner-stat-val">98%</div>
+                            <div class="banner-stat-lbl">Mamnuniyat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category banners -->
+                <div class="section-heading">
+                    <i class="fa-solid fa-folder-open"></i> Kategoriyalar
+                    <span class="see-all" onclick="showPage('categories-page')">Barchasini ko'rish →</span>
+                </div>
+                <div class="cat-banners">
+                    <div class="cat-banner-card" onclick="goToBloggers('tech')" style="background:linear-gradient(135deg,#1565C0,#1976D2)">
+                        <div class="cbc-bg"><span class="cbc-ico"><i class="fa-solid fa-laptop-code"></i></span><span class="cbc-name">Texnologiya</span><span class="cbc-count">87 bloger</span></div>
+                    </div>
+                    <div class="cat-banner-card" onclick="goToBloggers('lifestyle')" style="background:linear-gradient(135deg,#AD1457,#E91E8C)">
+                        <div class="cbc-bg"><span class="cbc-ico"><i class="fa-solid fa-magic"></i></span><span class="cbc-name">Lifestyle</span><span class="cbc-count">120 bloger</span></div>
+                    </div>
+                    <div class="cat-banner-card" onclick="goToBloggers('beauty')" style="background:linear-gradient(135deg,#7B1FA2,#9C27B0)">
+                        <div class="cbc-bg"><span class="cbc-ico"><i class="fa-solid fa-face-smile"></i></span><span class="cbc-name">Go'zallik</span><span class="cbc-count">64 bloger</span></div>
+                    </div>
+                    <div class="cat-banner-card" onclick="goToBloggers('food')" style="background:linear-gradient(135deg,#E64A19,#FF5722)">
+                        <div class="cbc-bg"><span class="cbc-ico"><i class="fa-solid fa-utensils"></i></span><span class="cbc-name">Ovqat</span><span class="cbc-count">45 bloger</span></div>
+                    </div>
+                    <div class="cat-banner-card" onclick="goToBloggers('sport')" style="background:linear-gradient(135deg,#2E7D32,#388E3C)">
+                        <div class="cbc-bg"><span class="cbc-ico"><i class="fa-solid fa-futbol"></i></span><span class="cbc-name">Sport</span><span class="cbc-count">52 bloger</span></div>
+                    </div>
+                </div>
+
+                <!-- Featured bloggers -->
+                <div class="section-heading">
+                    ⭐ Tavsiya etilgan blogerlar
+                    <span class="see-all" onclick="showPage('bloggers-page')">Barchasini ko'rish →</span>
+                </div>
+                <div class="featured-row" id="featured-grid"></div>
+
+                <!-- All bloggers preview -->
+                <div class="section-heading" style="margin-top:20px;">
+                    <i class="fa-solid fa-fire"></i> Mashhur blogerlar
+                    <span class="see-all" onclick="showPage('bloggers-page')">Barchasini ko'rish →</span>
+                </div>
+                <div class="bloggers-grid" id="home-bloggers-grid"></div>
+
+                <!-- How it works -->
+                <div style="margin-top:28px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;">
+                    <div class="section-heading" style="margin-bottom:20px;"><i class="fa-solid fa-bolt"></i> Qanday ishlaydi?</div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+                        <div style="text-align:center;padding:16px;">
+                            <div style="font-size:2rem;margin-bottom:10px;"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;margin-bottom:6px;">1. Bloger tanlang</div>
+                            <div style="font-size:12px;color:var(--muted);line-height:1.5">Kategoriya va narx bo'yicha filtrlang</div>
+                        </div>
+                        <div style="text-align:center;padding:16px;">
+                            <div style="font-size:2rem;margin-bottom:10px;"><i class="fa-solid fa-clipboard-list"></i></div>
+                            <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;margin-bottom:6px;">2. So'rov yuboring</div>
+                            <div style="font-size:12px;color:var(--muted);line-height:1.5">Biznes ma'lumotlarini kiriting</div>
+                        </div>
+                        <div style="text-align:center;padding:16px;">
+                            <div style="font-size:2rem;margin-bottom:10px;"><i class="fa-solid fa-handshake-angle"></i></div>
+                            <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;margin-bottom:6px;">3. Kelishing</div>
+                            <div style="font-size:12px;color:var(--muted);line-height:1.5">Narx va shartlar bo'yicha</div>
+                        </div>
+                        <div style="text-align:center;padding:16px;">
+                            <div style="font-size:2rem;margin-bottom:10px;"><i class="fa-solid fa-chart-line"></i></div>
+                            <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;margin-bottom:6px;">4. Natija kuzating</div>
+                            <div style="font-size:12px;color:var(--muted);line-height:1.5">Real vaqt statistikasi</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ════════════════ PAGE: BLOGGERS LIST ════════════════ -->
+    <div class="page" id="bloggers-page">
+        <div class="breadcrumb">
+            <a href="#" onclick="showPage('home-page')">Bosh sahifa</a>
+            <span class="sep">›</span>
+            <span class="current" id="bc-bloggers">Barcha blogerlar</span>
+        </div>
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="sidebar-box">
+                    <div class="sidebar-title"><i class="fa-solid fa-filter"></i> Filtr</div>
+                    <div class="sidebar-body">
+                        <div class="filter-group">
+                            <span class="filter-label">Kategoriya</span>
+                            <label class="filter-check"><input type="checkbox" id="fc-tech"> <span><i class="fa-solid fa-laptop-code"></i> Texnologiya</span><span class="num">87</span></label>
+                            <label class="filter-check"><input type="checkbox" id="fc-lifestyle"> <span><i class="fa-solid fa-magic"></i> Lifestyle</span><span class="num">120</span></label>
+                            <label class="filter-check"><input type="checkbox" id="fc-beauty"> <span><i class="fa-solid fa-face-smile"></i> Go'zallik</span><span class="num">64</span></label>
+                            <label class="filter-check"><input type="checkbox" id="fc-food"> <span><i class="fa-solid fa-utensils"></i> Ovqat</span><span class="num">45</span></label>
+                            <label class="filter-check"><input type="checkbox" id="fc-sport"> <span><i class="fa-solid fa-futbol"></i> Sport</span><span class="num">52</span></label>
+                            <label class="filter-check"><input type="checkbox" id="fc-travel"> <span><i class="fa-solid fa-plane"></i> Sayohat</span><span class="num">38</span></label>
+                        </div>
+                        <div class="filter-group">
+                            <span class="filter-label">Platforma</span>
+                            <label class="filter-check"><input type="checkbox"> <span>YouTube</span></label>
+                            <label class="filter-check"><input type="checkbox"> <span>Instagram</span></label>
+                            <label class="filter-check"><input type="checkbox"> <span>Telegram</span></label>
+                            <label class="filter-check"><input type="checkbox"> <span>TikTok</span></label>
+                        </div>
+                        <div class="filter-group">
+                            <span class="filter-label">Obunachilar</span>
+                            <label class="filter-check"><input type="checkbox"> <span>10K – 50K</span></label>
+                            <label class="filter-check"><input type="checkbox"> <span>50K – 200K</span></label>
+                            <label class="filter-check"><input type="checkbox"> <span>200K – 500K</span></label>
+                            <label class="filter-check"><input type="checkbox"> <span>500K+</span></label>
+                        </div>
+                        <div class="filter-group">
+                            <span class="filter-label">Narx (so'm)</span>
+                            <div class="range-row">
+                                <input class="range-inp" type="number" placeholder="Min">
+                                <span style="color:var(--muted)">—</span>
+                                <input class="range-inp" type="number" placeholder="Max">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <span class="filter-label">Holat</span>
+                            <label class="filter-check"><input type="checkbox"> <span><i class="fa-solid fa-circle-check"></i> Tasdiqlangan</span></label>
+                            <label class="filter-check"><input type="checkbox"> <span>Barchasi</span></label>
+                        </div>
+                        <button class="btn-filter-apply" onclick="applyFilter()">Filtrlash</button>
+                    </div>
+                </div>
+                <div class="sidebar-box">
+                    <div class="sidebar-title"><i class="fa-solid fa-bullhorn"></i> Reklama ber</div>
+                    <div class="sidebar-body">
+                        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">Eng mos blogerga bir zumda so'rov yuboring</p>
+                        <button class="btn-filter-apply" onclick="openModal('post-modal')">So'rov yuborish</button>
+                    </div>
+                </div>
+            </aside>
+            <main>
+                <div class="content-header">
+                    <div>
+                        <h2 id="bloggers-page-title">Barcha blogerlar</h2>
+                        <div class="sub" id="bloggers-count-text">500 ta natija topildi</div>
+                    </div>
+                    <select class="sort-select" onchange="sortBloggers(this.value)">
+          <option value="popular">Eng mashhur</option>
+          <option value="price-asc">Narx: pastdan yuqori</option>
+          <option value="price-desc">Narx: yuqoridan past</option>
+          <option value="rating">Reyting</option>
+          <option value="followers">Obunachilar</option>
+        </select>
+                </div>
+                <div class="bloggers-grid" id="bloggers-list-grid"></div>
+                <div class="pagination">
+                    <button class="pg-btn">‹</button>
+                    <button class="pg-btn active">1</button>
+                    <button class="pg-btn">2</button>
+                    <button class="pg-btn">3</button>
+                    <button class="pg-btn">...</button>
+                    <button class="pg-btn">12</button>
+                    <button class="pg-btn">›</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ════════════════ PAGE: BLOGGER PROFILE ════════════════ -->
+    <div class="page" id="profile-page">
+        <div class="breadcrumb">
+            <a href="#" onclick="showPage('home-page')">Bosh sahifa</a>
+            <span class="sep">›</span>
+            <a href="#" onclick="showPage('bloggers-page')">Blogerlar</a>
+            <span class="sep">›</span>
+            <span class="current" id="bc-profile">Profil</span>
+        </div>
+        <div class="profile-hero">
+            <div class="profile-hero-inner">
+                <div class="profile-cover">
+                    <div class="profile-cover-pattern"></div>
+                </div>
+                <div class="profile-info-row">
+                    <div class="profile-avatar" id="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="profile-meta">
+                        <div class="profile-name" id="profile-name">
+                            Blogger Ismi
+                            <span class="verified-badge">✓ Tasdiqlangan</span>
+                        </div>
+                        <div class="profile-handle" id="profile-handle">@handle</div>
+                        <div class="profile-cats" id="profile-cats"></div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-msg"><i class="fa-solid fa-message"></i> Xabar</button>
+                        <button class="btn-book-big" onclick="openModal('book-modal')">Bron qilish</button>
+                    </div>
+                </div>
+                <div class="profile-tabs">
+                    <button class="profile-tab active" onclick="switchTab(this,'tab-overview')">Umumiy</button>
+                    <button class="profile-tab" onclick="switchTab(this,'tab-packages')">Paketlar & Narxlar</button>
+                    <button class="profile-tab" onclick="switchTab(this,'tab-reviews')">Sharhlar (24)</button>
+                    <button class="profile-tab" onclick="switchTab(this,'tab-portfolio')">Portfolio</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-layout">
+            <div>
+                <!-- Tab: Overview -->
+                <div id="tab-overview">
+                    <div class="profile-main-box">
+                        <h3>Statistika</h3>
+                        <div class="stats-grid" id="profile-stats-grid"></div>
+                    </div>
+                    <div class="profile-main-box">
+                        <h3>Platformalar</h3>
+                        <div id="profile-platforms"></div>
+                    </div>
+                    <div class="profile-main-box">
+                        <h3>Haqida</h3>
+                        <p id="profile-bio" style="font-size:13px;color:var(--text2);line-height:1.7"></p>
+                    </div>
+                </div>
+                <!-- Tab: Packages -->
+                <div id="tab-packages" style="display:none">
+                    <div class="profile-main-box">
+                        <h3>Reklama paketlari</h3>
+                        <div class="price-packages" id="profile-packages"></div>
+                    </div>
+                </div>
+                <!-- Tab: Reviews -->
+                <div id="tab-reviews" style="display:none">
+                    <div class="profile-main-box">
+                        <h3>Mijozlar sharhlari</h3>
+                        <div id="profile-reviews"></div>
+                    </div>
+                </div>
+                <!-- Tab: Portfolio -->
+                <div id="tab-portfolio" style="display:none">
+                    <div class="profile-main-box">
+                        <h3>Portfolio / O'tgan ishlar</h3>
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#D42B2B,#F5A623);display:flex;align-items:center;justify-content:center;font-size:2rem;"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#1565C0,#42A5F5);display:flex;align-items:center;justify-content:center;font-size:2rem;"><i class="fa-solid fa-laptop"></i></div>
+                            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#2E7D32,#66BB6A);display:flex;align-items:center;justify-content:center;font-size:2rem;"><i class="fa-solid fa-video"></i></div>
+                            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#AD1457,#F06292);display:flex;align-items:center;justify-content:center;font-size:2rem;"><i class="fa-solid fa-camera"></i></div>
+                            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#E64A19,#FF8A65);display:flex;align-items:center;justify-content:center;font-size:2rem;"><i class="fa-solid fa-clapperboard"></i></div>
+                            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#7B1FA2,#CE93D8);display:flex;align-items:center;justify-content:center;font-size:2rem;"><i class="fa-solid fa-sparkles"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Sidebar -->
+            <div>
+                <div class="profile-sidebar-box">
+                    <div class="psb-title"><i class="fa-solid fa-comments"></i> Bog'lanish</div>
+                    <button class="contact-btn contact-btn-red" onclick="openModal('book-modal')"><i class="fa-solid fa-clipboard-list"></i> Bron qilish</button>
+                    <button class="contact-btn contact-btn-outline"><i class="fa-solid fa-paper-plane"></i> Xabar yuborish</button>
+                    <button class="contact-btn contact-btn-outline"><i class="fa-solid fa-envelope"></i> Email</button>
+                </div>
+                <div class="profile-sidebar-box">
+                    <div class="psb-title"><i class="fa-solid fa-circle-info"></i> Ma'lumot</div>
+                    <div id="profile-info-rows"></div>
+                </div>
+                <div class="profile-sidebar-box">
+                    <div class="psb-title"><i class="fa-solid fa-star"></i> Reyting</div>
+                    <div style="text-align:center;padding:10px 0;">
+                        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:3rem;color:var(--red)" id="profile-rating">4.8</div>
+                        <div style="color:var(--yellow);font-size:1.2rem;margin:4px 0;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <div style="font-size:12px;color:var(--muted)">24 ta sharh asosida</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════ PAGE: CATEGORIES ════════════════ -->
+    <div class="page" id="categories-page">
+        <div class="breadcrumb">
+            <a href="#" onclick="showPage('home-page')">Bosh sahifa</a>
+            <span class="sep">›</span>
+            <span class="current">Kategoriyalar</span>
+        </div>
+        <div class="layout-full" style="padding-top:24px;">
+            <div class="section-heading"><i class="fa-solid fa-folder-open"></i> Barcha kategoriyalar</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;">
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#1565C0,#1976D2)" onclick="goToBloggers('tech')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-laptop-code"></i></span><span class="cbc-name" style="font-size:14px">Texnologiya</span><span class="cbc-count">87 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#AD1457,#E91E8C)" onclick="goToBloggers('lifestyle')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-magic"></i></span><span class="cbc-name" style="font-size:14px">Lifestyle</span><span class="cbc-count">120 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#7B1FA2,#9C27B0)" onclick="goToBloggers('beauty')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-face-smile"></i></span><span class="cbc-name" style="font-size:14px">Go'zallik</span><span class="cbc-count">64 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#E64A19,#FF5722)" onclick="goToBloggers('food')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-utensils"></i></span><span class="cbc-name" style="font-size:14px">Ovqat</span><span class="cbc-count">45 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#2E7D32,#388E3C)" onclick="goToBloggers('sport')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-futbol"></i></span><span class="cbc-name" style="font-size:14px">Sport</span><span class="cbc-count">52 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#00838F,#00ACC1)" onclick="goToBloggers('travel')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-plane"></i></span><span class="cbc-name" style="font-size:14px">Sayohat</span><span class="cbc-count">38 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#F57F17,#F9A825)" onclick="goToBloggers('business')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-briefcase"></i></span><span class="cbc-name" style="font-size:14px">Biznes</span><span class="cbc-count">71 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#1A237E,#3949AB)" onclick="goToBloggers('gaming')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-gamepad"></i></span><span class="cbc-name" style="font-size:14px">Gaming</span><span class="cbc-count">33 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#BF360C,#E64A19)" onclick="goToBloggers('education')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-book"></i></span><span class="cbc-name" style="font-size:14px">Ta'lim</span><span class="cbc-count">58 ta bloger</span></div>
+                </div>
+                <div class="cat-banner-card" style="height:130px;background:linear-gradient(135deg,#880E4F,#C2185B)" onclick="goToBloggers('music')">
+                    <div class="cbc-bg"><span class="cbc-ico" style="font-size:2.5rem"><i class="fa-solid fa-music"></i></span><span class="cbc-name" style="font-size:14px">Musiqa</span><span class="cbc-count">29 ta bloger</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════ PAGE: PRICING ════════════════ -->
+    <div class="page" id="pricing-page">
+        <div class="breadcrumb">
+            <a href="#" onclick="showPage('home-page')">Bosh sahifa</a>
+            <span class="sep">›</span>
+            <span class="current">Narxlar</span>
+        </div>
+        <div class="layout-full" style="padding-top:24px;">
+            <div class="section-heading"><i class="fa-solid fa-credit-card"></i> Platformadan foydalanish narxlari</div>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:24px;max-width:500px">Biznesingiz hajmiga mos tarif tanlang</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:900px;">
+                <div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:28px;">
+                    <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px">Starter</div>
+                    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:2.5rem;color:var(--text)">Bepul</div>
+                    <div style="color:var(--muted);font-size:13px;margin-bottom:20px">Abadiy bepul</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> 5 ta bloger profilini ko'rish</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Asosiy filtrlar</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Oyiga 2 ta so'rov</li>
+                    </ul>
+                    <button style="width:100%;padding:11px;border:1.5px solid var(--border);background:#fff;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">Bepul boshlash</button>
+                </div>
+                <div style="background:#fff;border:2px solid var(--red);border-radius:12px;padding:28px;position:relative;box-shadow:0 4px 24px rgba(212,43,43,.12);">
+                    <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;padding:4px 16px;border-radius:20px;font-size:11px;font-weight:700">Mashhur</div>
+                    <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px">Pro</div>
+                    <div style="display:flex;align-items:baseline;gap:3px;">
+                        <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:2.5rem;color:var(--red)">$49</span>
+                        <span style="color:var(--muted);font-size:13px">/oyiga</span>
+                    </div>
+                    <div style="color:var(--muted);font-size:13px;margin-bottom:20px">Cheksiz blogerlar</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Barcha blogerlarni ko'rish</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Kengaytirilgan filtrlar</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> To'g'ridan-to'g'ri chat</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Cheksiz so'rovlar</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Statistika va hisobot</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Xavfsiz to'lov</li>
+                    </ul>
+                    <button style="width:100%;padding:11px;background:var(--red);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--red-dark)'" onmouseout="this.style.background='var(--red)'">Pro boshlash →</button>
+                </div>
+                <div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:28px;">
+                    <div style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px">Agency</div>
+                    <div style="display:flex;align-items:baseline;gap:3px;">
+                        <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:2.5rem;color:var(--text)">$149</span>
+                        <span style="color:var(--muted);font-size:13px">/oyiga</span>
+                    </div>
+                    <div style="color:var(--muted);font-size:13px;margin-bottom:20px">Jamoaviy tarif</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Pro ning hamma imkoniyatlari</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> 5 ta jamoa a'zosi</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Shaxsiy menejer</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> API integratsiyasi</li>
+                        <li style="display:flex;gap:8px;font-size:13px;"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i></span> Maxsus hisobotlar</li>
+                    </ul>
+                    <button style="width:100%;padding:11px;border:1.5px solid var(--border);background:#fff;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;" onclick="openModal('contact-modal')">Bog'lanish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════ PAGE: REGISTER ════════════════ -->
+    <div class="page" id="register-page">
+        <div class="layout-full" style="padding-top:40px;max-width:480px;">
+            <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:36px;">
+                <div style="text-align:center;margin-bottom:28px;">
+                    <div class="logo" style="display:block;font-size:2rem;margin-bottom:6px;">Blog<span style="color:var(--yellow)">Hub</span></div>
+                    <p style="color:var(--muted);font-size:13px">Platformaga xush kelibsiz</p>
+                </div>
+                <div style="display:flex;gap:0;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:24px;">
+                    <button id="tab-login" onclick="switchAuthTab('login')" style="flex:1;padding:10px;border:none;background:var(--red);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Kirish</button>
+                    <button id="tab-reg" onclick="switchAuthTab('reg')" style="flex:1;padding:10px;border:none;background:#fff;color:var(--text2);font-weight:700;font-size:13px;cursor:pointer;">Ro'yxatdan o'tish</button>
+                </div>
+                <div id="auth-login">
+                    <div class="form-group"><label>Email yoki telefon</label><input type="text" placeholder="email@example.com"></div>
+                    <div class="form-group"><label>Parol</label><input type="password" placeholder="••••••••"></div>
+                    <button class="btn-form-submit" onclick="showToast('Muvaffaqiyatli kirildi!')">Kirish</button>
+                </div>
+                <div id="auth-reg" style="display:none">
+                    <div class="form-row">
+                        <div class="form-group"><label>Ism</label><input type="text" placeholder="Ismingiz"></div>
+                        <div class="form-group"><label>Familiya</label><input type="text" placeholder="Familiyangiz"></div>
+                    </div>
+                    <div class="form-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+                    <div class="form-group"><label>Telefon</label><input type="tel" placeholder="+998 90 000 00 00"></div>
+                    <div class="form-group"><label>Parol</label><input type="password" placeholder="••••••••"></div>
+                    <div class="form-group">
+                        <label>Siz kimingiz?</label>
+                        <select><option>Biznes / Reklama beruvchi</option><option>Bloger / Content yaratuvchi</option></select>
+                    </div>
+                    <button class="btn-form-submit" onclick="showToast('Ro\'yxatdan o\'tildi!')">Ro'yxatdan o'tish</button>
+                </div>
+                <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:16px">
+                    <a href="#" onclick="showPage('home-page')" style="color:var(--red)">← Bosh sahifaga qaytish</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════ MODALS ════════════════ -->
+
+    <!-- Book Modal -->
+    <div class="modal-overlay" id="book-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title"><i class="fa-solid fa-clipboard-list"></i> Bron qilish</div>
+                <button class="modal-close" onclick="closeModal('book-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="book-form">
+                <div class="form-row">
+                    <div class="form-group"><label>Ism-familiya *</label><input type="text" placeholder="Ismingiz"></div>
+                    <div class="form-group"><label>Telefon *</label><input type="tel" placeholder="+998 90..."></div>
+                </div>
+                <div class="form-group"><label>Biznes nomi *</label><input type="text" placeholder="Kompaniya yoki brend"></div>
+                <div class="form-group"><label>Reklama turi</label>
+                    <select><option>Post / Story</option><option>Video ko'rib chiqish</option><option>Brand integratsiya</option><option>Giveaway</option><option>Live efir</option></select>
+                </div>
+                <div class="form-group"><label>Xabar</label><textarea placeholder="Mahsulot haqida..."></textarea></div>
+                <button class="btn-form-submit" onclick="submitBook()">So'rov yuborish →</button>
+            </div>
+            <div class="success-block" id="book-success" style="display:none">
+                <div class="success-ico"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="success-title">So'rov yuborildi!</div>
+                <p class="success-sub">Bloger 24 soat ichida siz bilan bog'lanadi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Modal -->
+    <div class="modal-overlay" id="post-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title"><i class="fa-solid fa-bullhorn"></i> Reklama berish so'rovi</div>
+                <button class="modal-close" onclick="closeModal('post-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="post-form">
+                <div class="form-row">
+                    <div class="form-group"><label>Ism *</label><input type="text" placeholder="Ismingiz"></div>
+                    <div class="form-group"><label>Telefon *</label><input type="tel" placeholder="+998 90..."></div>
+                </div>
+                <div class="form-group"><label>Biznes nomi *</label><input type="text" placeholder="Kompaniya / brend nomi"></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Biznes turi</label>
+                        <select><option>Do'kon</option><option>Restoran</option><option>Ta'lim markazi</option><option>Go'zallik saloni</option><option>IT xizmatlar</option><option>Boshqa</option></select>
+                    </div>
+                    <div class="form-group"><label>Byudjet</label>
+                        <select><option>1M–5M so'm</option><option>5M–20M so'm</option><option>20M–50M so'm</option><option>50M+ so'm</option></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Kategoriya</label>
+                        <select><option>Tech</option><option>Lifestyle</option><option>Go'zallik</option><option>Ovqat</option><option>Sport</option><option>Sayohat</option></select>
+                    </div>
+                    <div class="form-group"><label>Platforma</label>
+                        <select><option>Barchasi</option><option>YouTube</option><option>Instagram</option><option>Telegram</option><option>TikTok</option></select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Izoh</label><textarea placeholder="Mahsulot/xizmat, maqsad auditoriya..."></textarea></div>
+                <button class="btn-form-submit" onclick="submitPost()">So'rov yuborish →</button>
+            </div>
+            <div class="success-block" id="post-success" style="display:none">
+                <div class="success-ico"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="success-title">So'rov qabul qilindi!</div>
+                <p class="success-sub">Jamoamiz 24 soat ichida siz uchun eng mos blogerlarni taklif qiladi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contact-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title"><i class="fa-solid fa-envelope"></i> Bog'lanish</div>
+                <button class="modal-close" onclick="closeModal('contact-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="form-group"><label>Ism</label><input type="text" placeholder="Ismingiz"></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+            <div class="form-group"><label>Mavzu</label><input type="text" placeholder="Xabar mavzusi"></div>
+            <div class="form-group"><label>Xabar</label><textarea placeholder="Xabaringiz..."></textarea></div>
+            <button class="btn-form-submit" onclick="closeModal('contact-modal');showToast('Xabar yuborildi!')">Yuborish →</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> Muvaffaqiyatli!</div>
+
+    <!-- ════════════════ FOOTER ════════════════ -->
+    <footer style="background:#1a1a1a;color:#aaa;padding:40px 0 20px;margin-top:40px;">
+        <div style="max-width:1300px;margin:0 auto;padding:0 16px;">
+            <div class="footer-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px;">
+
+                <div class="footer-desc">
+                    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.5rem;color:#fff;margin-bottom:10px;">add<span style="color:var(--yellow)">Bloger</span></div>
+                    <p style="font-size:12px;line-height:1.7;max-width:240px">O'zbekistoning birinchi blogger marketplace platformasi. 500+ bloger bir joyda.</p>
+                </div>
+
+                <div>
+                    <div style="color:#fff;font-weight:700;font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">Platforma</div>
+                    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                        <a href="#" onclick="showPage('bloggers-page')" style="color:#888;">Blogerlar</a>
+                        <a href="#" onclick="showPage('categories-page')" style="color:#888;">Kategoriyalar</a>
+                        <a href="#" onclick="showPage('pricing-page')" style="color:#888;">Narxlar</a>
+                        <a href="#" onclick="showPage('register-page')" style="color:#888;">Bloger bo'lish</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="color:#fff;font-weight:700;font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">Kompaniya</div>
+                    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                        <a href="#" style="color:#888;">Biz haqimizda</a>
+                        <a href="#" style="color:#888;">Blog</a>
+                        <a href="#" style="color:#888;">Karriera</a>
+                        <a href="#" onclick="openModal('contact-modal')" style="color:#888;">Bog'lanish</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="color:#fff;font-weight:700;font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">Aloqa</div>
+                    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                        <span><i class="fa-solid fa-envelope"></i> hello@addbloger.uz</span>
+                        <span><i class="fa-solid fa-phone"></i> @addbloger_uz</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Toshkent, O'zbekiston</span>
+                        <span><i class="fa-solid fa-clock"></i> Du-Ju 9:00–18:00</span>
+                    </div>
+                </div>
+
+            </div>
+            <div style="border-top:1px solid #2a2a2a;padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">
+                <span>© 2025 BlogHub. Barcha huquqlar himoyalangan.</span>
+                <span><i class="fa-solid fa-flag"></i> Toshkent, O'zbekiston</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ════ DATA ════
+        const BLOGGERS = [{
+            id: 1,
+            name: "Sardor Raximov",
+            handle: "@sardortech",
+            emoji: "👨‍💻",
+            cat: "tech",
+            tags: ["tech"],
+            followers: "450K",
+            er: "8.4%",
+            platform: "YouTube",
+            price: "2,500,000",
+            verified: true,
+            rating: 4.9,
+            cover: "linear-gradient(135deg,#1565C0,#42A5F5)",
+            bio: "Tech blogger, gadget obzorlar, dasturlash darslari. 5 yillik tajriba.",
+            platforms: [{
+                name: "YouTube",
+                ico: "▶️",
+                val: "450K",
+                pct: 60
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "120K",
+                pct: 25
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "80K",
+                pct: 15
+            }],
+            packages: [{
+                name: "Story + Post",
+                desc: "Instagram story va 1 ta post",
+                price: "1,200,000"
+            }, {
+                name: "YouTube Video",
+                desc: "5-10 daqiqali ko'rib chiqish",
+                price: "2,500,000"
+            }, {
+                name: "To'liq paket",
+                desc: "Barcha platformalarda bir hafta",
+                price: "4,500,000"
+            }]
+        }, {
+            id: 2,
+            name: "Nilufar Hasanova",
+            handle: "@nilufarlife",
+            emoji: "👩‍🦰",
+            cat: "lifestyle",
+            tags: ["lifestyle"],
+            followers: "320K",
+            er: "6.2%",
+            platform: "Instagram",
+            price: "1,800,000",
+            verified: true,
+            rating: 4.8,
+            cover: "linear-gradient(135deg,#AD1457,#F06292)",
+            bio: "Lifestyle, moda va kundalik hayot haqida kontent. Toshkentning taniqli blogeri.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "320K",
+                pct: 70
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "95K",
+                pct: 20
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "45K",
+                pct: 10
+            }],
+            packages: [{
+                name: "Story",
+                desc: "5 ta Instagram story",
+                price: "600,000"
+            }, {
+                name: "Post",
+                desc: "1 ta feed post + caption",
+                price: "1,800,000"
+            }, {
+                name: "Reel + Post",
+                desc: "Reel va post birgalikda",
+                price: "2,800,000"
+            }]
+        }, {
+            id: 3,
+            name: "Kamola Ergasheva",
+            handle: "@kamola_beauty",
+            emoji: "💁‍♀️",
+            cat: "beauty",
+            tags: ["beauty"],
+            followers: "280K",
+            er: "9.1%",
+            platform: "Instagram",
+            price: "1,500,000",
+            verified: true,
+            rating: 4.7,
+            cover: "linear-gradient(135deg,#7B1FA2,#CE93D8)",
+            bio: "Go'zallik, make-up va skincare mutaxassisi. Premium brendlar bilan ishlash tajribasi.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "280K",
+                pct: 65
+            }, {
+                name: "TikTok",
+                ico: "🎵",
+                val: "150K",
+                pct: 25
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "60K",
+                pct: 10
+            }],
+            packages: [{
+                name: "Story mention",
+                desc: "3 ta story mention",
+                price: "500,000"
+            }, {
+                name: "Post + Story",
+                desc: "1 post + 3 story",
+                price: "1,500,000"
+            }, {
+                name: "Video obzor",
+                desc: "YouTube video + Instagram",
+                price: "3,200,000"
+            }]
+        }, {
+            id: 4,
+            name: "Ulugbek Nazarov",
+            handle: "@foody_uz",
+            emoji: "👨‍🍳",
+            cat: "food",
+            tags: ["food"],
+            followers: "195K",
+            er: "11.3%",
+            platform: "YouTube",
+            price: "900,000",
+            verified: false,
+            rating: 4.6,
+            cover: "linear-gradient(135deg,#E64A19,#FF8A65)",
+            bio: "Toshkentdagi restoran va kafelerning eng yaxshi obzorchisi. Milliy taomlar mutaxassisi.",
+            platforms: [{
+                name: "YouTube",
+                ico: "▶️",
+                val: "195K",
+                pct: 55
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "88K",
+                pct: 30
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "42K",
+                pct: 15
+            }],
+            packages: [{
+                name: "Restoran obzor",
+                desc: "YouTube va Instagram post",
+                price: "900,000"
+            }, {
+                name: "Mahsulot test",
+                desc: "Video va 3 ta story",
+                price: "1,400,000"
+            }, {
+                name: "Reklama video",
+                desc: "Maxsus reklama video",
+                price: "2,200,000"
+            }]
+        }, {
+            id: 5,
+            name: "Sherzod Qodirov",
+            handle: "@sherzod_sport",
+            emoji: "⚽",
+            cat: "sport",
+            tags: ["sport"],
+            followers: "380K",
+            er: "7.8%",
+            platform: "Telegram",
+            price: "2,100,000",
+            verified: true,
+            rating: 4.8,
+            cover: "linear-gradient(135deg,#2E7D32,#66BB6A)",
+            bio: "Sport yangiliklari, futbol tahlili va sport lifestylega bag'ishlangan kontent.",
+            platforms: [{
+                name: "Telegram",
+                ico: "✈️",
+                val: "380K",
+                pct: 60
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "120K",
+                pct: 25
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "90K",
+                pct: 15
+            }],
+            packages: [{
+                name: "Telegram post",
+                desc: "Kanalda 1 ta reklama posti",
+                price: "800,000"
+            }, {
+                name: "YouTube integration",
+                desc: "Video ichida brand mention",
+                price: "2,100,000"
+            }, {
+                name: "Kompleks paket",
+                desc: "Telegram + YouTube + Instagram",
+                price: "3,600,000"
+            }]
+        }, {
+            id: 6,
+            name: "Zulfiya Tosheva",
+            handle: "@zulfiya_travel",
+            emoji: "✈️",
+            cat: "travel",
+            tags: ["travel"],
+            followers: "210K",
+            er: "5.9%",
+            platform: "Instagram",
+            price: "1,200,000",
+            verified: true,
+            rating: 4.7,
+            cover: "linear-gradient(135deg,#00838F,#00ACC1)",
+            bio: "Sayohat, turizm va go'zal joylar haqida kontent. O'zbekiston va xorijiy mamlakatlar.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "210K",
+                pct: 60
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "75K",
+                pct: 25
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "50K",
+                pct: 15
+            }],
+            packages: [{
+                name: "Story mention",
+                desc: "5 ta story + geo-tag",
+                price: "400,000"
+            }, {
+                name: "Post + caption",
+                desc: "Feed post + hashtag",
+                price: "1,200,000"
+            }, {
+                name: "Video blog",
+                desc: "YouTube va Instagram reel",
+                price: "2,800,000"
+            }]
+        }, {
+            id: 7,
+            name: "Bobur Aliev",
+            handle: "@bobur_gadgets",
+            emoji: "🎮",
+            cat: "gaming",
+            tags: ["gaming"],
+            followers: "175K",
+            er: "12.1%",
+            platform: "YouTube",
+            price: "800,000",
+            verified: false,
+            rating: 4.5,
+            cover: "linear-gradient(135deg,#1A237E,#3949AB)",
+            bio: "Gaming, gadgetlar va tech aksessuarlar obzorchisi.",
+            platforms: [{
+                name: "YouTube",
+                ico: "▶️",
+                val: "175K",
+                pct: 70
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "55K",
+                pct: 20
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "28K",
+                pct: 10
+            }],
+            packages: [{
+                name: "Mention",
+                desc: "Video ichida 30-60 sek mention",
+                price: "400,000"
+            }, {
+                name: "Dedicated video",
+                desc: "Mahsulotga bag'ishlangan video",
+                price: "800,000"
+            }, {
+                name: "Series",
+                desc: "3 ta video + stories",
+                price: "2,000,000"
+            }]
+        }, {
+            id: 8,
+            name: "Mohira Saidova",
+            handle: "@mohira_food",
+            emoji: "👩‍🍳",
+            cat: "food",
+            tags: ["food"],
+            followers: "145K",
+            er: "14.2%",
+            platform: "Instagram",
+            price: "700,000",
+            verified: true,
+            rating: 4.9,
+            cover: "linear-gradient(135deg,#E64A19,#FF5722)",
+            bio: "Uy oshxonasida sog'lom ovqatlanish, retseptlar va food photography.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "145K",
+                pct: 65
+            }, {
+                name: "TikTok",
+                ico: "🎵",
+                val: "90K",
+                pct: 25
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "25K",
+                pct: 10
+            }],
+            packages: [{
+                name: "Story",
+                desc: "3 ta story + swipe up",
+                price: "300,000"
+            }, {
+                name: "Post",
+                desc: "Feed post + retsept",
+                price: "700,000"
+            }, {
+                name: "Reel + Post",
+                desc: "Reel + 3 story + post",
+                price: "1,600,000"
+            }]
+        }, {
+            id: 9,
+            name: "Temur Yusupov",
+            handle: "@temur_biz",
+            emoji: "💼",
+            cat: "business",
+            tags: ["business"],
+            followers: "290K",
+            er: "6.8%",
+            platform: "YouTube",
+            price: "1,600,000",
+            verified: true,
+            rating: 4.7,
+            cover: "linear-gradient(135deg,#F57F17,#F9A825)",
+            bio: "Biznes, moliya va shaxsiy rivojlanish. Tadbirkorlar uchun foydali kontentlar.",
+            platforms: [{
+                name: "YouTube",
+                ico: "▶️",
+                val: "290K",
+                pct: 55
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "120K",
+                pct: 30
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "65K",
+                pct: 15
+            }],
+            packages: [{
+                name: "Telegram post",
+                desc: "Kanalda reklama posti",
+                price: "600,000"
+            }, {
+                name: "YouTube mention",
+                desc: "Video ichida brand mention",
+                price: "1,600,000"
+            }, {
+                name: "Biznes obzor",
+                desc: "Maxsus video + Telegram",
+                price: "3,200,000"
+            }]
+        }, {
+            id: 10,
+            name: "Sarvinoz Karimova",
+            handle: "@sarviz_beauty",
+            emoji: "💅",
+            cat: "beauty",
+            tags: ["beauty"],
+            followers: "220K",
+            er: "10.5%",
+            platform: "TikTok",
+            price: "950,000",
+            verified: true,
+            rating: 4.6,
+            cover: "linear-gradient(135deg,#880E4F,#C2185B)",
+            bio: "TikTokdagi eng mashhur go'zallik blogeri. Make-up tutorials va skincare.",
+            platforms: [{
+                name: "TikTok",
+                ico: "🎵",
+                val: "220K",
+                pct: 60
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "110K",
+                pct: 30
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "35K",
+                pct: 10
+            }],
+            packages: [{
+                name: "TikTok video",
+                desc: "60 sek reklama video",
+                price: "500,000"
+            }, {
+                name: "IG + TikTok",
+                desc: "Har ikki platformada post",
+                price: "950,000"
+            }, {
+                name: "Full campaign",
+                desc: "1 hafta barcha platformada",
+                price: "2,400,000"
+            }]
+        }, {
+            id: 11,
+            name: "Jasur Ergashev",
+            handle: "@jasur_tech",
+            emoji: "🖥️",
+            cat: "tech",
+            tags: ["tech"],
+            followers: "310K",
+            er: "7.2%",
+            platform: "YouTube",
+            price: "1,900,000",
+            verified: true,
+            rating: 4.8,
+            cover: "linear-gradient(135deg,#1565C0,#1976D2)",
+            bio: "Smartfonlar, laptoplar va tech yangiliklari. O'zbek texnologiya blogerlarining oti.",
+            platforms: [{
+                name: "YouTube",
+                ico: "▶️",
+                val: "310K",
+                pct: 65
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "85K",
+                pct: 20
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "70K",
+                pct: 15
+            }],
+            packages: [{
+                name: "Mention",
+                desc: "Video ichida mention",
+                price: "700,000"
+            }, {
+                name: "Obzor video",
+                desc: "Mahsulotga bag'ishlangan",
+                price: "1,900,000"
+            }, {
+                name: "To'liq kurs",
+                desc: "3 video + ijtimoiy tarmoqlar",
+                price: "4,200,000"
+            }]
+        }, {
+            id: 12,
+            name: "Dilorom Tursunova",
+            handle: "@dilorom_life",
+            emoji: "🌸",
+            cat: "lifestyle",
+            tags: ["lifestyle"],
+            followers: "185K",
+            er: "8.9%",
+            platform: "Instagram",
+            price: "1,100,000",
+            verified: false,
+            rating: 4.5,
+            cover: "linear-gradient(135deg,#AD1457,#E91E8C)",
+            bio: "Lifestyle, interyer va moda. Zamonaviy o'zbek ayolining hayoti.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "185K",
+                pct: 70
+            }, {
+                name: "TikTok",
+                ico: "🎵",
+                val: "65K",
+                pct: 20
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "28K",
+                pct: 10
+            }],
+            packages: [{
+                name: "Story",
+                desc: "5 ta story",
+                price: "350,000"
+            }, {
+                name: "Post",
+                desc: "Feed post + caption",
+                price: "1,100,000"
+            }, {
+                name: "Reel campaign",
+                desc: "3 reel + 5 story",
+                price: "2,500,000"
+            }]
+        }, {
+            id: 13,
+            name: "Nodira Salimova",
+            handle: "@nodira_style",
+            emoji: "👗",
+            cat: "fashion",
+            tags: ["fashion"],
+            followers: "250K",
+            er: "9.4%",
+            platform: "Instagram",
+            price: "1,400,000",
+            verified: true,
+            rating: 4.7,
+            cover: "linear-gradient(135deg,#F50057,#FF4081)",
+            bio: "Moda, kiyim-kechak va trendlar haqida kontent.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "250K",
+                pct: 75
+            }, {
+                name: "TikTok",
+                ico: "🎵",
+                val: "100K",
+                pct: 20
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "50K",
+                pct: 5
+            }],
+            packages: [{
+                name: "Fashion Post",
+                desc: "Instagramda yangi koleksiya haqida post",
+                price: "1,200,000"
+            }, {
+                name: "Lookbook Video",
+                desc: "TikTok video ko'rinishida",
+                price: "1,800,000"
+            }, {
+                name: "Full Fashion Campaign",
+                desc: "Barcha platformalarda bir hafta",
+                price: "4,000,000"
+            }]
+        }, {
+            id: 14,
+            name: "Aziza Rasulova",
+            handle: "@aziza_fit",
+            emoji: "💪",
+            cat: "fitness",
+            tags: ["fitness"],
+            followers: "300K",
+            er: "10.3%",
+            platform: "Instagram",
+            price: "1,800,000",
+            verified: true,
+            rating: 4.8,
+            cover: "linear-gradient(135deg,#1B5E20,#388E3C)",
+            bio: "Fitnes bo'yicha maslahatlar, sog'lom turmush tarzini targ'ib qiluvchi bloger.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "300K",
+                pct: 70
+            }, {
+                name: "TikTok",
+                ico: "🎵",
+                val: "120K",
+                pct: 20
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "50K",
+                pct: 10
+            }],
+            packages: [{
+                name: "Instagram Post",
+                desc: "Sog'lom turmush tarziga oid post",
+                price: "800,000"
+            }, {
+                name: "TikTok Challenge",
+                desc: "Sog'lom turmush haqidagi TikTok video",
+                price: "1,200,000"
+            }, {
+                name: "Fitnes Paketi",
+                desc: "Instagram + TikTok + YouTube video",
+                price: "2,800,000"
+            }]
+        }, {
+            id: 15,
+            name: "Azizbek Tursunov",
+            handle: "@azizbek_travel",
+            emoji: "🌍",
+            cat: "travel",
+            tags: ["travel"],
+            followers: "230K",
+            er: "8.0%",
+            platform: "YouTube",
+            price: "1,400,000",
+            verified: false,
+            rating: 4.6,
+            cover: "linear-gradient(135deg,#0288D1,#039BE5)",
+            bio: "O'zbekiston va xorijdagi sayohatlar, eng yaxshi manzillar haqida vloglar.",
+            platforms: [{
+                name: "YouTube",
+                ico: "▶️",
+                val: "230K",
+                pct: 60
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "85K",
+                pct: 30
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "30K",
+                pct: 10
+            }],
+            packages: [{
+                name: "YouTube Vlog",
+                desc: "Sayohat vlogi",
+                price: "1,000,000"
+            }, {
+                name: "Instagram Story",
+                desc: "Instagram story + geo-tag",
+                price: "400,000"
+            }, {
+                name: "Full Travel Campaign",
+                desc: "Sayohat blogi + Instagram + Telegram",
+                price: "3,000,000"
+            }]
+        }, {
+            id: 16,
+            name: "Gulnoza Bekchanova",
+            handle: "@gulnoza_makeup",
+            emoji: "💄",
+            cat: "beauty",
+            tags: ["beauty"],
+            followers: "150K",
+            er: "9.8%",
+            platform: "Instagram",
+            price: "850,000",
+            verified: false,
+            rating: 4.4,
+            cover: "linear-gradient(135deg,#880E4F,#C2185B)",
+            bio: "Professional makiyaj mutaxassisi, go'zallik darslari va kosmetika obzorlari.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "150K",
+                pct: 70
+            }, {
+                name: "TikTok",
+                ico: "🎵",
+                val: "60K",
+                pct: 25
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "20K",
+                pct: 5
+            }],
+            packages: [{
+                name: "Makeup Tutorial",
+                desc: "Instagram video darslik",
+                price: "500,000"
+            }, {
+                name: "Post + Story",
+                desc: "Instagramda go'zallik post va story",
+                price: "850,000"
+            }, {
+                name: "Full Beauty Package",
+                desc: "YouTube video + Instagram + TikTok",
+                price: "2,200,000"
+            }]
+        }, {
+            id: 17,
+            name: "Shahzodbek Mirzaev",
+            handle: "@shahzod_sports",
+            emoji: "🏅",
+            cat: "sports",
+            tags: ["sports"],
+            followers: "120K",
+            er: "12.5%",
+            platform: "Telegram",
+            price: "700,000",
+            verified: true,
+            rating: 4.5,
+            cover: "linear-gradient(135deg,#FF5722,#F4511E)",
+            bio: "Sport yangiliklari, sportchilar bilan intervyular va sport tahlillari.",
+            platforms: [{
+                name: "Telegram",
+                ico: "✈️",
+                val: "120K",
+                pct: 80
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "40K",
+                pct: 15
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "10K",
+                pct: 5
+            }],
+            packages: [{
+                name: "Telegram Mention",
+                desc: "1 ta reklama post",
+                price: "400,000"
+            }, {
+                name: "Instagram Post",
+                desc: "Sport post + caption",
+                price: "500,000"
+            }, {
+                name: "Sport Campaign",
+                desc: "Telegram + YouTube video",
+                price: "1,500,000"
+            }]
+        }, {
+            id: 18,
+            name: "Mavjuda Bozorova",
+            handle: "@mavjuda_design",
+            emoji: "🎨",
+            cat: "design",
+            tags: ["design"],
+            followers: "80K",
+            er: "13.1%",
+            platform: "Instagram",
+            price: "650,000",
+            verified: false,
+            rating: 4.7,
+            cover: "linear-gradient(135deg,#4CAF50,#8BC34A)",
+            bio: "Grafik dizayn, vizitka va logotip yaratish. Tajribali dizayner.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "80K",
+                pct: 85
+            }, {
+                name: "Behance",
+                ico: "📁",
+                val: "30K",
+                pct: 10
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "10K",
+                pct: 5
+            }],
+            packages: [{
+                name: "Logo Design",
+                desc: "1 ta logo dizayni",
+                price: "400,000"
+            }, {
+                name: "Full Brand Identity",
+                desc: "Vizitka va logotip dizayni",
+                price: "650,000"
+            }, {
+                name: "Portfolio",
+                desc: "Design portfolio tayyorlash",
+                price: "1,500,000"
+            }]
+        }, {
+            id: 19,
+            name: "Zafar Kamilov",
+            handle: "@zafar_developer",
+            emoji: "👨‍💻",
+            cat: "tech",
+            tags: ["tech"],
+            followers: "110K",
+            er: "6.7%",
+            platform: "YouTube",
+            price: "1,000,000",
+            verified: true,
+            rating: 4.6,
+            cover: "linear-gradient(135deg,#0288D1,#039BE5)",
+            bio: "Dasturlash, veb dizayn va IT yangiliklari haqida kontent.",
+            platforms: [{
+                name: "YouTube",
+                ico: "▶️",
+                val: "110K",
+                pct: 70
+            }, {
+                name: "Instagram",
+                ico: "📸",
+                val: "55K",
+                pct: 20
+            }, {
+                name: "Telegram",
+                ico: "✈️",
+                val: "30K",
+                pct: 10
+            }],
+            packages: [{
+                name: "Tech Obzor",
+                desc: "Yangi texnologiya mahsulotlari obzori",
+                price: "800,000"
+            }, {
+                name: "Development Video",
+                desc: "Dasturlash bo'yicha darslik video",
+                price: "1,000,000"
+            }, {
+                name: "Full Dev Package",
+                desc: "YouTube + Telegram + Instagram",
+                price: "2,500,000"
+            }]
+        }, {
+            id: 20,
+            name: "Yulduzbek Qodirov",
+            handle: "@yulduz_art",
+            emoji: "🎭",
+            cat: "art",
+            tags: ["art"],
+            followers: "140K",
+            er: "9.2%",
+            platform: "Instagram",
+            price: "900,000",
+            verified: false,
+            rating: 4.3,
+            cover: "linear-gradient(135deg,#9C27B0,#D81B60)",
+            bio: "San'at, rasm va suratlar haqidagi kontent. Rasm chizish bo'yicha darslar.",
+            platforms: [{
+                name: "Instagram",
+                ico: "📸",
+                val: "140K",
+                pct: 75
+            }, {
+                name: "TikTok",
+                ico: "🎵",
+                val: "50K",
+                pct: 20
+            }, {
+                name: "YouTube",
+                ico: "▶️",
+                val: "20K",
+                pct: 5
+            }],
+            packages: [{
+                name: "Art Post",
+                desc: "Instagramda san'at rasmiga oid post",
+                price: "600,000"
+            }, {
+                name: "Drawing Tutorial",
+                desc: "Rasm chizish bo'yicha darslik video",
+                price: "900,000"
+            }, {
+                name: "Art Campaign",
+                desc: "Barcha platformalarda san'at haqidagi postlar",
+                price: "2,200,000"
+            }]
+        }];
+
+        const ICON_MAP = {
+            "👨‍💻": "<i class='fa-solid fa-laptop-code'></i>",
+            "👩‍🦰": "<i class='fa-solid fa-user'></i>",
+            "💁‍♀️": "<i class='fa-solid fa-user'></i>",
+            "👨‍🍳": "<i class='fa-solid fa-utensils'></i>",
+            "⚽": "<i class='fa-solid fa-futbol'></i>",
+            "✈️": "<i class='fa-solid fa-plane'></i>",
+            "🎮": "<i class='fa-solid fa-gamepad'></i>",
+            "💼": "<i class='fa-solid fa-briefcase'></i>",
+            "💅": "<i class='fa-solid fa-hand-sparkles'></i>",
+            "🖥️": "<i class='fa-solid fa-desktop'></i>",
+            "🌸": "<i class='fa-solid fa-seedling'></i>",
+            "👨‍💼": "<i class='fa-solid fa-briefcase'></i>",
+            "👩‍💼": "<i class='fa-solid fa-briefcase'></i>",
+            "🎵": "<i class='fa-solid fa-music'></i>",
+            "▶️": "<i class='fa-brands fa-youtube'></i>",
+            "📸": "<i class='fa-brands fa-instagram'></i>"
+        };
+
+        function iconHTML(key) {
+            return ICON_MAP[key] || key;
+        }
+
+        let currentBlogger = null;
+        let currentCatFilter = 'all';
+        let currentSearch = '';
+        let currentSort = 'popular';
+        let currentPage = 1;
+        const itemsPerPage = 12;
+
+        // ════ PAGE NAVIGATION ════
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+            if (id === 'bloggers-page') renderBloggersList(currentCatFilter);
+            if (id === 'home-page') renderHomeGrids();
+        }
+
+        // ════ CATEGORY NAV ════
+        function setCatNav(btn, cat) {
+            document.querySelectorAll('.catnav-item').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCatFilter = cat;
+            if (document.getElementById('bloggers-page').classList.contains('active')) {
+                renderBloggersList(cat);
+            } else {
+                showPage('bloggers-page');
+            }
+        }
+
+        // ════ BLOGGER CARD HTML ════
+        function bloggerCardHTML(b, compact = false) {
+            const tags = b.tags.map(t => `<span class="bc-tag" style="background:rgba(212,43,43,.1);color:var(--red)">${tagLabel(t)}</span>`).join('');
+            return `<div class="blogger-card" onclick="showProfile(${b.id})">
+    <div class="bc-cover" style="background:${b.cover}">
+      <div class="bc-cover-overlay"></div>
+      ${b.verified?'<div class="bc-verified">✓ Tasdiqlangan</div>':''}
+    </div>
+    <div class="bc-body">
+      <div class="bc-avatar">${iconHTML(b.emoji)}</div>
+      <div class="bc-name">${b.name}</div>
+      <div class="bc-handle">${b.handle}</div>
+      <div class="bc-tags">${tags}</div>
+      <div class="bc-stats">
+        <div class="bc-stat"><div class="bc-stat-val" style="color:var(--red)">${b.followers}</div><div class="bc-stat-lbl">Followers</div></div>
+        <div class="bc-stat"><div class="bc-stat-val" style="color:#2E7D32">${b.er}</div><div class="bc-stat-lbl">Engagement</div></div>
+      </div>
+      <div class="bc-price-row">
+        <div class="bc-price">${b.price} <span>so'm</span></div>
+        <button class="btn-bron" onclick="event.stopPropagation();openModal('book-modal')">Bron</button>
+      </div>
+    </div>
+  </div>`;
+        }
+
+        function tagLabel(t) {
+            const tagIcons = {
+                tech: 'fa-laptop-code',
+                lifestyle: 'fa-magic',
+                beauty: 'fa-face-smile',
+                food: 'fa-utensils',
+                sport: 'fa-futbol',
+                travel: 'fa-plane',
+                business: 'fa-briefcase',
+                gaming: 'fa-gamepad',
+                education: 'fa-book',
+                music: 'fa-music'
+            };
+            const labels = {
+                tech: 'Tech',
+                lifestyle: 'Lifestyle',
+                beauty: 'Beauty',
+                food: 'Ovqat',
+                sport: 'Sport',
+                travel: 'Sayohat',
+                business: 'Biznes',
+                gaming: 'Gaming',
+                education: 'Ta\'lim',
+                music: 'Musiqa'
+            };
+            const icon = tagIcons[t] ? `<i class="fa-solid ${tagIcons[t]}"></i>` : '';
+            return `${icon} ${labels[t] || t}`;
+        }
+
+        function catLabel(c) {
+            const m = {
+                tech: 'Texnologiya',
+                lifestyle: 'Lifestyle',
+                beauty: "Go'zallik",
+                food: 'Ovqat',
+                sport: 'Sport',
+                travel: 'Sayohat',
+                business: 'Biznes',
+                gaming: 'Gaming',
+                education: "Ta'lim",
+                music: 'Musiqa'
+            };
+            return m[c] || c;
+        }
+
+        // ════ RENDER HOME ════
+        function renderHomeGrids() {
+            // Featured (first 4)
+            const fg = document.getElementById('featured-grid');
+            if (fg) fg.innerHTML = BLOGGERS.slice(0, 4).map(b => bloggerCardHTML(b)).join('');
+            // Home list (next 8)
+            const hg = document.getElementById('home-bloggers-grid');
+            if (hg) hg.innerHTML = BLOGGERS.slice(0, 8).map(b => bloggerCardHTML(b)).join('');
+            // Top sidebar
+            const ts = document.getElementById('top-bloggers-sidebar');
+            if (ts) ts.innerHTML = BLOGGERS.slice(0, 5).map((b, i) => `
+    <div class="top-blogger-item" onclick="showProfile(${b.id})">
+      <div class="tb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${i+1}</div>
+      <div class="tb-ava" style="background:rgba(212,43,43,.08)">${iconHTML(b.emoji)}</div>
+      <div><div class="tb-name">${b.name}</div><div class="tb-handle">${b.handle}</div></div>
+      <div class="tb-follow">${b.followers}</div>
+    </div>`).join('');
+        }
+
+        // ════ PROFILE PAGE ════
+        function showProfile(id) {
+            const b = BLOGGERS.find(x => x.id === id);
+            if (!b) return;
+            currentBlogger = b;
+            document.getElementById('profile-avatar').innerHTML = iconHTML(b.emoji);
+            document.getElementById('profile-name').innerHTML = b.name + (b.verified ? '<span class="verified-badge">✓ Tasdiqlangan</span>' : '');
+            document.getElementById('profile-handle').textContent = b.handle + ' · ' + b.platform;
+            document.getElementById('profile-bio').textContent = b.bio;
+            document.getElementById('bc-profile').textContent = b.name;
+            // Cover color
+            document.querySelector('.profile-cover').style.background = b.cover;
+            // Cats
+            document.getElementById('profile-cats').innerHTML = b.tags.map(t => `<span class="profile-cat-tag" style="background:rgba(212,43,43,.1);color:var(--red)">${tagLabel(t)}</span>`).join('');
+            // Stats
+            document.getElementById('profile-stats-grid').innerHTML = `
+    <div class="stat-box"><div class="stat-box-val">${b.followers}</div><div class="stat-box-lbl">Obunachilar</div></div>
+    <div class="stat-box"><div class="stat-box-val">${b.er}</div><div class="stat-box-lbl">Engagement</div></div>
+    <div class="stat-box"><div class="stat-box-val">${b.rating} <i class="fa-solid fa-star" style="font-size:0.85em;margin-left:4px"></i></div><div class="stat-box-lbl">Reyting</div></div>
+    <div class="stat-box"><div class="stat-box-val">24</div><div class="stat-box-lbl">Sharh</div></div>`;
+            // Platforms
+            document.getElementById('profile-platforms').innerHTML = b.platforms.map(p => `
+    <div class="platform-row">
+      <div class="platform-name">${iconHTML(p.ico)} ${p.name}</div>
+      <div class="platform-bar"><div class="platform-fill" style="width:${p.pct}%"></div></div>
+      <div class="platform-val">${p.val}</div>
+    </div>`).join('');
+            // Packages
+            document.getElementById('profile-packages').innerHTML = b.packages.map(p => `
+    <div class="pkg-card">
+      <div class="pkg-name">${p.name}</div>
+      <div class="pkg-desc">${p.desc}</div>
+      <div class="pkg-bottom">
+        <div class="pkg-price">${p.price} so'm</div>
+        <button class="btn-pkg" onclick="openModal('book-modal')">Tanlash</button>
+      </div>
+    </div>`).join('');
+            // Reviews
+            const revs = [{
+                name: "Jasur T.",
+                biz: "TechShop.uz",
+                stars: "★★★★★",
+                text: "Ajoyib bloger, vaqtida va sifatli kontent. Tavsiya qilaman!",
+                emoji: "👨‍💼"
+            }, {
+                name: "Malika Y.",
+                biz: "BeautyBox.uz",
+                stars: "★★★★★",
+                text: "Auditoriyasi juda faol, reklamadan yaxshi natija oldik.",
+                emoji: "👩‍💼"
+            }, {
+                name: "Bobur A.",
+                biz: "FoodGo",
+                stars: "★★★★☆",
+                text: "Professional yondashuv. Yana ishlashni rejalashtirmoqdamiz.",
+                emoji: "👨‍🍳"
+            }];
+            document.getElementById('profile-reviews').innerHTML = revs.map(r => `
+    <div class="review-item">
+      <div class="review-header">
+        <div class="rev-avatar">${iconHTML(r.emoji)}</div>
+        <div><div class="rev-name">${r.name}</div><div class="rev-date">${r.biz} · 2 oy oldin</div></div>
+        <div class="rev-stars">${r.stars}</div>
+      </div>
+      <div class="rev-text">${r.text}</div>
+    </div>`).join('');
+            // Info rows
+            document.getElementById('profile-info-rows').innerHTML = `
+    <div class="info-row"><span class="info-row-label">Platforma</span><span class="info-row-val">${b.platform}</span></div>
+    <div class="info-row"><span class="info-row-label">Kategoriya</span><span class="info-row-val">${catLabel(b.cat)}</span></div>
+    <div class="info-row"><span class="info-row-label">Engagement</span><span class="info-row-val">${b.er}</span></div>
+    <div class="info-row"><span class="info-row-label">Minimal narx</span><span class="info-row-val">${b.price} so'm</span></div>
+    <div class="info-row"><span class="info-row-label">Javob vaqti</span><span class="info-row-val">~24 soat</span></div>`;
+            document.getElementById('profile-rating').textContent = b.rating;
+            showPage('profile-page');
+            // Reset to first tab
+            document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.profile-tab')[0].classList.add('active');
+            ['tab-overview', 'tab-packages', 'tab-reviews', 'tab-portfolio'].forEach((t, i) => {
+                document.getElementById(t).style.display = i === 0 ? 'block' : 'none';
+            });
+        }
+
+        // ════ TABS ════
+        function switchTab(btn, tabId) {
+            document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            ['tab-overview', 'tab-packages', 'tab-reviews', 'tab-portfolio'].forEach(t => {
+                document.getElementById(t).style.display = t === tabId ? 'block' : 'none';
+            });
+        }
+
+        function switchAuthTab(tab) {
+            document.getElementById('auth-login').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('auth-reg').style.display = tab === 'reg' ? 'block' : 'none';
+            document.getElementById('tab-login').style.background = tab === 'login' ? 'var(--red)' : '#fff';
+            document.getElementById('tab-login').style.color = tab === 'login' ? '#fff' : 'var(--text2)';
+            document.getElementById('tab-reg').style.background = tab === 'reg' ? 'var(--red)' : '#fff';
+            document.getElementById('tab-reg').style.color = tab === 'reg' ? '#fff' : 'var(--text2)';
+        }
+
+        // ════ MODALS ════
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function submitBook() {
+            document.getElementById('book-form').style.display = 'none';
+            document.getElementById('book-success').style.display = 'block';
+            setTimeout(() => {
+                closeModal('book-modal');
+                document.getElementById('book-form').style.display = 'block';
+                document.getElementById('book-success').style.display = 'none';
+            }, 3000);
+        }
+
+        function submitPost() {
+            document.getElementById('post-form').style.display = 'none';
+            document.getElementById('post-success').style.display = 'block';
+            setTimeout(() => {
+                closeModal('post-modal');
+                document.getElementById('post-form').style.display = 'block';
+                document.getElementById('post-success').style.display = 'none';
+            }, 3000);
+        }
+
+        // ════ HELPERS ════
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function goToBloggers(cat) {
+            currentCatFilter = cat;
+            currentPage = 1;
+            showPage('bloggers-page');
+            document.querySelectorAll('.catnav-item').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + cat + "'"));
+            });
+        }
+
+        function parseNumber(value) {
+            if (typeof value === 'number') return value;
+            if (!value) return 0;
+            const str = value.toString().trim().toLowerCase();
+            if (str.endsWith('k')) return parseFloat(str.slice(0, -1).replace(/,/g, '')) * 1000;
+            if (str.endsWith('m')) return parseFloat(str.slice(0, -1).replace(/,/g, '')) * 1000000;
+            return parseFloat(str.replace(/,/g, '')) || 0;
+        }
+
+        function getFilterGroup(name) {
+            return Array.from(document.querySelectorAll('.sidebar .filter-group')).find(g => g.querySelector('.filter-label') ? g.querySelector('.filter-label').textContent.trim() === name : false);
+        }
+
+        function getSelectedFilterLabels(groupName) {
+            const group = getFilterGroup(groupName);
+            if (!group) return [];
+            return Array.from(group.querySelectorAll('label.filter-check input[type="checkbox"]'))
+                .filter(input => input.checked)
+                .map(input => {
+                    const label = input.parentElement.querySelector('span');
+                    return label ? label.textContent.trim() : '';
+                })
+                .filter(Boolean);
+        }
+
+        function getSelectedCategoryFilters() {
+            return Array.from(document.querySelectorAll('input[id^="fc-"]'))
+                .filter(input => input.checked)
+                .map(input => input.id.replace(/^fc-/, ''));
+        }
+
+        function sortBloggersList(list, sortKey) {
+            const sorted = list.slice();
+            switch (sortKey) {
+                case 'price-asc':
+                    return sorted.sort((a, b) => parseNumber(a.price) - parseNumber(b.price));
+                case 'price-desc':
+                    return sorted.sort((a, b) => parseNumber(b.price) - parseNumber(a.price));
+                case 'rating':
+                    return sorted.sort((a, b) => parseNumber(b.rating) - parseNumber(a.rating));
+                case 'followers':
+                    return sorted.sort((a, b) => parseNumber(b.followers) - parseNumber(a.followers));
+                case 'popular':
+                default:
+                    return sorted.sort((a, b) => {
+                        const diff = parseNumber(b.followers) - parseNumber(a.followers);
+                        return diff !== 0 ? diff : parseNumber(b.rating) - parseNumber(a.rating);
+                    });
+            }
+        }
+
+        function getFilteredBloggers(cat = 'all') {
+            let list = cat === 'all' ? BLOGGERS.slice() : BLOGGERS.filter(b => b.cat === cat);
+            const categoryFilters = cat === 'all' ? getSelectedCategoryFilters() : [];
+            if (categoryFilters.length) {
+                list = list.filter(b => categoryFilters.includes(b.cat));
+            }
+
+            if (currentSearch) {
+                const query = currentSearch.toLowerCase();
+                list = list.filter(b => {
+                    const haystack = [b.name, b.handle, b.bio, b.platform, b.cat, ...(b.tags || [])]
+                        .filter(Boolean)
+                        .join(' ').toLowerCase();
+                    return haystack.includes(query);
+                });
+            }
+
+            const platformFilters = getSelectedFilterLabels('Platforma');
+            if (platformFilters.length) {
+                list = list.filter(b => {
+                    const platform = b.platform.toLowerCase();
+                    return platformFilters.some(filter => {
+                        const key = filter.toLowerCase();
+                        if (platform === key) return true;
+                        return (b.platforms || []).some(p => p.name.toLowerCase() === key);
+                    });
+                });
+            }
+
+            const followersFilters = getSelectedFilterLabels('Obunachilar');
+            if (followersFilters.length) {
+                list = list.filter(b => {
+                    const followers = parseNumber(b.followers);
+                    return followersFilters.some(filter => {
+                        if (filter.includes('10K') && filter.includes('50K')) return followers >= 10000 && followers <= 50000;
+                        if (filter.includes('50K') && filter.includes('200K')) return followers >= 50000 && followers <= 200000;
+                        if (filter.includes('200K') && filter.includes('500K')) return followers >= 200000 && followers <= 500000;
+                        if (filter.includes('500K')) return followers >= 500000;
+                        return true;
+                    });
+                });
+            }
+
+            const priceInputs = Array.from(document.querySelectorAll('.range-row .range-inp'));
+            if (priceInputs.length >= 2) {
+                const minPrice = parseNumber(priceInputs[0].value);
+                const maxPrice = parseNumber(priceInputs[1].value);
+                if (minPrice > 0) {
+                    list = list.filter(b => parseNumber(b.price) >= minPrice);
+                }
+                if (maxPrice > 0) {
+                    list = list.filter(b => parseNumber(b.price) <= maxPrice);
+                }
+            }
+
+            const statusFilters = getSelectedFilterLabels('Holat');
+            if (statusFilters.length && !statusFilters.some(v => v.toLowerCase().includes('barchasi'))) {
+                const verifiedOnly = statusFilters.some(v => v.toLowerCase().includes('tasdiqlangan'));
+                if (verifiedOnly) {
+                    list = list.filter(b => b.verified);
+                }
+            }
+
+            return sortBloggersList(list, currentSort);
+        }
+
+        function applyFilter() {
+            const searchInput = document.getElementById('search-input');
+            currentSearch = searchInput ? searchInput.value.trim() : '';
+            currentPage = 1;
+            showPage('bloggers-page');
+            showToast('Filtr qo\'llanildi!');
+        }
+
+        function sortBloggers(v) {
+            currentSort = v || 'popular';
+            if (document.getElementById('bloggers-page') && document.getElementById('bloggers-page').classList.contains('active')) {
+                renderBloggersList(currentCatFilter);
+            }
+        }
+
+        function doSearch() {
+            const searchInput = document.getElementById('search-input');
+            currentSearch = searchInput ? searchInput.value.trim() : '';
+            currentPage = 1;
+            showPage('bloggers-page');
+        }
+
+        function changePage(page) {
+            const list = getFilteredBloggers(currentCatFilter);
+            const pageCount = Math.max(1, Math.ceil(list.length / itemsPerPage));
+            currentPage = Math.min(Math.max(1, page), pageCount);
+            renderBloggersList(currentCatFilter);
+        }
+
+        function renderPagination(pageCount) {
+            const container = document.querySelector('.pagination');
+            if (!container) return;
+            const pages = [];
+            if (pageCount <= 12) {
+                for (let i = 1; i <= pageCount; i++) pages.push(i);
+            } else {
+                pages.push(1);
+                if (currentPage > 4) pages.push('...');
+                const start = Math.max(2, currentPage - 1);
+                const end = Math.min(pageCount - 1, currentPage + 1);
+                for (let i = start; i <= end; i++) pages.push(i);
+                if (currentPage < pageCount - 3) pages.push('...');
+                pages.push(pageCount);
+            }
+            let html = '';
+            html += `<button class="pg-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="changePage(${currentPage - 1})">‹</button>`;
+            pages.forEach(item => {
+                if (item === '...') {
+                    html += '<button class="pg-btn disabled">...</button>';
+                } else {
+                    html += `<button class="pg-btn ${item === currentPage ? 'active' : ''}" onclick="changePage(${item})">${item}</button>`;
+                }
+            });
+            html += `<button class="pg-btn ${currentPage === pageCount ? 'disabled' : ''}" onclick="changePage(${currentPage + 1})">›</button>`;
+            container.innerHTML = html;
+        }
+
+        function renderBloggersList(cat = 'all') {
+            const fullList = getFilteredBloggers(cat);
+            const pageCount = Math.max(1, Math.ceil(fullList.length / itemsPerPage));
+            if (currentPage > pageCount) currentPage = pageCount;
+            const start = (currentPage - 1) * itemsPerPage;
+            const pageList = fullList.slice(start, start + itemsPerPage);
+            const grid = document.getElementById('bloggers-list-grid');
+            if (grid) {
+                if (pageList.length) {
+                    grid.innerHTML = pageList.map(b => bloggerCardHTML(b)).join('');
+                } else {
+                    grid.innerHTML = '<div class="no-results">Hech qanday bloger topilmadi. Filtr va qidiruvni tekshiring.</div>';
+                }
+            }
+            renderPagination(pageCount);
+            const title = document.getElementById('bloggers-page-title');
+            const count = document.getElementById('bloggers-count-text');
+            const bc = document.getElementById('bc-bloggers');
+            const heading = cat === 'all' ? 'Barcha blogerlar' : catLabel(cat) + ' blogerlari';
+            if (title) title.textContent = heading;
+            if (count) count.textContent = fullList.length + ' ta natija topildi';
+            if (bc) bc.textContent = heading;
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(o => {
+            o.addEventListener('click', function(e) {
+                if (e.target === this) this.classList.remove('open');
+            });
+        });
+
+        // ════ INIT ════
+        renderHomeGrids();
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') doSearch();
+            });
+        }
+
+        function openMobileNav() {
+            document.getElementById('mobile-nav').classList.add('open');
+            document.getElementById('nav-overlay').classList.add('open');
+            document.getElementById('burger-btn').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobile-nav').classList.remove('open');
+            document.getElementById('nav-overlay').classList.remove('open');
+            document.getElementById('burger-btn').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function toggleFilter() {
+            const col = document.getElementById('sidebar-collapsible');
+            const btn = document.getElementById('filter-toggle');
+            const isOpen = col.classList.toggle('open');
+            btn.classList.toggle('open', isOpen);
+        }
+    </script>
+</body>
+
+</html>
